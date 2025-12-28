@@ -1,0 +1,105 @@
+# Documentation du Projet eCatalogue
+
+## 1. Aperçu du Projet
+Application web de gestion de catalogue d'applications avec système d'authentification et de rôles.
+
+## 2. Architecture Technique
+
+### 2.1 Stack Technique
+- **Backend**: PHP 8.x avec Laravel 10.x
+- **Frontend**: HTML5, CSS3, JavaScript, Bootstrap 5
+- **Base de données**: MySQL
+- **Outils**: Composer, NPM, Vite
+
+### 2.2 Structure des Dossiers
+- `/app` - Logique métier (contrôleurs, modèles, middlewares)
+- `/config` - Fichiers de configuration
+- `/database` - Migrations et seeders
+- `/public` - Fichiers accessibles publiquement
+- `/resources/views` - Vues Blade
+  - `/layouts` - Templates de base
+  - `/pages` - Vues des différentes pages
+- `/routes` - Définition des routes
+- `/storage` - Fichiers uploadés et cache
+
+## 3. Fonctionnalités Principales
+
+### 3.1 Authentification
+- Connexion/Déconnexion sécurisée
+- Validation des champs (matricule, mot de passe)
+- Gestion des sessions
+- Protection des routes par middleware
+- Messages d'erreur personnalisés
+
+### 3.2 Gestion des Rôles
+- **Admin**:
+  - Accès complet au catalogue
+  - Gestion des utilisateurs
+  - Tableau de bord avec statistiques
+  - Export des données
+- **Utilisateur**:
+  - Consultation du catalogue
+  - Recherche d'applications
+
+### 3.3 Gestion du Catalogue
+- Consultation des applications avec pagination
+- Recherche par nom ou IP
+- Filtrage par environnement (dev, test, prod)
+- Gestion CRUD complète (admin uniquement)
+- Export des données en Excel
+- Système de demande de serveur
+
+### 3.4 Tableau de Bord (Admin)
+- Statistiques globales
+- Répartition des environnements
+- État des services critiques
+- Graphiques de performance
+
+## 4. Structure des Données
+
+### 4.1 Modèle Utilisateur
+- **Champs principaux**:
+  - id, name, email, password, role
+  - mat_ag (matricule agent)
+  - email_verified_at, remember_token
+
+### 4.2 Modèle Catalogue
+- **Champs principaux**:
+  - app_name: Nom de l'application
+  - env_dev/env_prod/env_test: Environnements
+  - statut_dev/statut_prod/statut_test: Statuts des environnements
+  - critical_dev/critical_prod/critical_test: Services critiques
+  - ip_address: Adresse IP
+  - description: Description de l'application
+
+## 5. Sécurité
+- Middleware d'authentification personnalisé
+- Protection CSRF
+- Validation des entrées côté serveur
+- Hashage des mots de passe (bcrypt)
+- Gestion des sessions sécurisée
+- Protection contre les attaques XSS
+
+## 6. API et Intégrations
+- Export Excel (Maatwebsite/Excel)
+
+
+## 7. Performance
+- Pagination des résultats
+- Requêtes optimisées
+- Cache des données fréquemment utilisées
+- Chargement différé des ressources
+
+
+
+## 9. Déploiement
+### 9.1 Prérequis
+- Serveur web (Apache/Nginx)
+- PHP 8.1+
+- MySQL 5.7+
+- Composer 2.0+
+- Node.js 14+ et NPM
+
+
+
+
